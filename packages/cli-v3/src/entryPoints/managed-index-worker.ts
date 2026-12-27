@@ -15,7 +15,6 @@ import {
 import { sendMessageInCatalog, ZodSchemaParsedError } from "@trigger.dev/core/v3/zodMessageHandler";
 import { collectTaskMachines } from "@trigger.dev/core/v3/schemas";
 import { readFile } from "node:fs/promises";
-import sourceMapSupport from "source-map-support";
 import { registerResources } from "../indexing/registerResources.js";
 import { reportTaskIdCollisions } from "../indexing/reportTaskIdCollisions.js";
 import { reportWebhookIndexingErrors } from "../indexing/reportWebhookIndexingErrors.js";
@@ -23,12 +22,9 @@ import { env } from "std-env";
 import { normalizeImportPath } from "../utilities/normalizeImportPath.js";
 import { detectRuntimeVersion } from "@trigger.dev/core/v3/build";
 import { schemaToJsonSchema } from "@trigger.dev/schema-to-json";
+import { installSourceMapSupport } from "./sourceMaps.js";
 
-sourceMapSupport.install({
-  handleUncaughtExceptions: false,
-  environment: "node",
-  hookRequire: false,
-});
+installSourceMapSupport();
 
 function safeSend(message: unknown) {
   if (!process.connected || !process.send) {

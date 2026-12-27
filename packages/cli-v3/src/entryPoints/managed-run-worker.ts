@@ -75,7 +75,6 @@ import { ZodIpcConnection } from "@trigger.dev/core/v3/zodIpc";
 import { readFile } from "node:fs/promises";
 import nodeModule from "node:module";
 import { setTimeout } from "node:timers/promises";
-import sourceMapSupport from "source-map-support";
 import { env } from "std-env";
 import { normalizeImportPath } from "../utilities/normalizeImportPath.js";
 import { dropInheritedRunToken, installRunToken } from "./runTokenEnv.js";
@@ -89,12 +88,9 @@ import {
   startupOnlyEnvWarning,
 } from "./startupEnv.js";
 import { VERSION } from "../version.js";
+import { installSourceMapSupport } from "./sourceMaps.js";
 
-sourceMapSupport.install({
-  handleUncaughtExceptions: false,
-  environment: "node",
-  hookRequire: false,
-});
+installSourceMapSupport();
 
 function safeSend(message: unknown) {
   if (!process.connected || !process.send) {

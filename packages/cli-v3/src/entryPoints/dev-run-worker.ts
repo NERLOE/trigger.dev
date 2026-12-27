@@ -72,18 +72,14 @@ import {
 import { ZodIpcConnection } from "@trigger.dev/core/v3/zodIpc";
 import { readFile } from "node:fs/promises";
 import { setTimeout } from "node:timers/promises";
-import sourceMapSupport from "source-map-support";
 import { env } from "std-env";
 import { normalizeImportPath } from "../utilities/normalizeImportPath.js";
 import { installRunToken } from "./runTokenEnv.js";
 import { VERSION } from "../version.js";
 import { dropInheritedTelemetryToken, installTelemetryToken } from "./telemetryTokenEnv.js";
+import { installSourceMapSupport } from "./sourceMaps.js";
 
-sourceMapSupport.install({
-  handleUncaughtExceptions: false,
-  environment: "node",
-  hookRequire: false,
-});
+installSourceMapSupport();
 
 // If the parent CLI closes the IPC channel (process restart, crash, lost
 // handle), exit cleanly instead of being re-parented to init and busy-looping
